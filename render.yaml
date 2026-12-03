@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: booking-site-factory-v050-preview
+    runtime: node
+    plan: free
+    buildCommand: tar xzf app.tgz && npm install
+    startCommand: node server.js
+    healthCheckPath: /api/status
+    envVars:
+      - key: NODE_VERSION
+        value: 22
